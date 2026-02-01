@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slideshow Pacar dengan Background Super Menarik dan Banyak Love</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000; /* Tema hitam */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+        /* Partikel hati interaktif - dikurangi jumlah untuk meringankan */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff1493;
+            transform: rotate(45deg);
+            animation: heartFloat 4s ease-in-out infinite;
+            z-index: 1;
+        }
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff1493;
+            border-radius: 50%;
+        }
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+        .heart::after {
+            top: 0;
+            left: 10px;
+        }
+        @keyframes heartFloat {
+            0%, 100% { transform: translateY(0px) rotate(45deg) scale(1); opacity: 0.7; }
+            50% { transform: translateY(-20px) rotate(45deg) scale(1.1); opacity: 1; } /* Dikurangi skala untuk meringankan */
+        }
+        /* Kata LOVE mengapung - dikurangi jumlah */
+        .love-text {
+            position: absolute;
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: bold;
+            text-shadow: 0 0 10px #ff1493;
+            animation: loveFloat 6s ease-in-out infinite;
+            z-index: 1;
+        }
+        @keyframes loveFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.5; }
+            50% { transform: translateY(-15px) rotate(3deg); opacity: 1; } /* Dikurangi gerakan untuk meringankan */
+        }
+        /* Bintang berkedip - dikurangi jumlah dan animasi ringan */
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite; /* Hanya twinkle, tanpa gerakan berat */
+            z-index: 1;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); } /* Skala dikurangi untuk meringankan */
+        }
+        /* Container utama dengan efek glassmorphism */
+        .container {
+            width: 80%;
+            max-width: 600px;
+            text-align: center;
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+        /* Slide dasar */
+        .slide {
+            display: none;
+            animation: fadeIn 1s ease-in-out;
+        }
+        .slide.active {
+            display: block;
+        }
+        /* Teks slide dengan glow */
+        .text {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #fff;
+            font-weight: bold;
+            text-shadow: 0 0 10px #ff1493;
+            animation: textPulse 3s ease-in-out infinite;
+        }
+        @keyframes textPulse {
+            0%, 100% { text-shadow: 0 0 10px #ff1493; }
+            50% { text-shadow: 0 0 15px #ff1493; } /* Dikurangi intensitas untuk meringankan */
+        }
+        /* Foto slide */
+        .photo {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .photo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.7);
+        }
+        /* Galeri foto */
+        .gallery {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .gallery.active {
+            display: grid;
+        }
+        .gallery img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+            animation: slideIn 0.5s ease-in-out;
+            transition: transform 0.3s ease;
+        }
+        .gallery img:hover {
+            transform: scale(1.1);
+        }
+        /* Tombol next dengan efek neon */
+        button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            font-size: 18px;
+            background: linear-gradient(45deg, #ff1493, #00bfff);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 0 20px #ff1493;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px #ff1493, 0 0 40px #00bfff;
+        }
+        /* Animasi umum */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        /* Responsivitas */
+        @media (max-width: 768px) {
+            .container {
+                width: 90%;
+                padding: 15px;
+            }
+            .text {
+                font-size: 20px;
+            }
+            .photo {
+                max-width: 300px;
+            }
+            .gallery {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+            .love-text {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Partikel hati - dikurangi jumlah untuk meringankan -->
+    <div class="heart" style="left: 10%; top: 20%;"></div>
+    <div class="heart" style="left: 30%; top: 40%; animation-delay: 1s;"></div>
+    <div class="heart" style="left: 50%; top: 60%; animation-delay: 2s;"></div>
+    <div class="heart" style="left: 70%; top: 80%; animation-delay: 3s;"></div>
+    <div class="heart" style="left: 90%; top: 10%; animation-delay: 4s;"></div>
+    <!-- Kata LOVE mengapung - dikurangi jumlah -->
+    <div class="love-text" style="left: 20%; top: 30%;">LOVE</div>
+    <div class="love-text" style="left: 40%; top: 50%; animation-delay: 1s;">LOVE</div>
+    <div class="love-text" style="left: 60%; top: 70%; animation-delay: 2s;">LOVE</div>
+    <div class="love-text" style="left: 80%; top: 90%; animation-delay: 3s;">LOVE</div>
+    <!-- Bintang berkedip - dikurangi jumlah untuk meringankan -->
+    <div class="star" style="left: 15%; top: 25%;"></div>
+    <div class="star" style="left: 35%; top: 45%; animation-delay: 0.5s;"></div>
+    <div class="star" style="left: 55%; top: 65%; animation-delay: 1s;"></div>
+    <div class="star" style="left: 75%; top: 35%; animation-delay: 1.5s;"></div>
+    <div class="star" style="left: 95%; top: 55%; animation-delay: 2s;"></div>
+    <div class="star" style="left: 5%; top: 75%; animation-delay: 2.5s;"></div>
+    <div class="star" style="left: 25%; top: 15%; animation-delay: 3s;"></div>
+    <div class="star" style="left: 45%; top: 85%; animation-delay: 3.5s;"></div>
+    <!-- Container utama -->
+    <div class="container">
+        <!-- Slide 1 -->
+        <div class="slide active" id="slide1">
+            <div class="text">Semua akan indah jika bersamamu 🫵🏻🫵🏻😵‍💫😵‍💫</div>
+            <video class="photo"
+       controls
+       muted
+       playsinline
+       preload="metadata"
+       poster="t1.jpg">
+    <source src="l1.mp4" type="video/mp4">
+</video>
+        </div>
+        
+        <!-- Slide 2 -->
+        <div class="slide" id="slide2">
+            <div class="text">Kamu adalah kesempurnaan yang tiada tara 🫰🏼🫰🏼🫰🏼🤩🤩🤩</div>
+            <video class="photo"
+       controls
+       muted
+       playsinline
+       preload="metadata"
+       poster="t2.jpg"
+    <source src="l2.mp4" type="video/mp4">
+        </div>
+        
+        <!-- Slide 3 -->
+        <div class="slide" id="slide3">
+            <div class="text">Kalo ada apa apa bilang okeyy? 🫂🫂🫂</div>
+            <video class="photo"
+       controls
+       muted
+       playsinline
+       preload="metadata"
+       poster="t3.jpg"
+    <source src="l3.mp4" type="video/mp4">
+        </div>
+        
+        <!-- Slide 4 -->
+        <div class="slide" id="slide4">
+            <div class="text">Jangan maksa'in diri yaa? kamu bukan robot, kamu perlu istirahattt 🫂🫂</div>
+            <video class="photo"
+       controls
+       muted
+       playsinline
+       preload="metadata"
+       poster="f5.jpg"
+    <source src="l4.mp4" type="video/mp4">
+        </div>
+        
+        <!-- Slide 5 -->
+        <div class="slide" id="slide5">
+            <div class="text">Percaya pada diri sendiri bahwa kamu itu bisaa, gagal adalah pengalaman yang tiada duanya jadi tetep semangat yaa 🤍🤍🫂🫂</div>
+            <video class="photo"
+       controls
+       muted
+       playsinline
+       preload="metadata"
+       poster="f4.jpg"
+    <source src="l5.mp4" type="video/mp4">
+        </div>
+        
+        <!-- Galeri Foto Otomatis -->
+        <div class="gallery" id="gallery">
+            <img src="f6.jpg" alt="Galeri 1">
+            <img src="f1.jpg" alt="Galeri 2">
+            <img src="f2.jpg" alt="Galeri 3">
+            <img src="f3.jpg" alt="Galeri 4">
+            <img src="f4.jpg" alt="Galeri 5">
+            <img src="f5.jpg" alt="Galeri 6">
+        </div>
+        
+        <button id="nextBtn">Lanjutin yaa sayangg🥰</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 5;
+        const nextBtn = document.getElementById('nextBtn');
+        const gallery = document.getElementById('gallery');
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides) {
+                document.getElementById(`slide${currentSlide}`).classList.remove('active');
+                currentSlide++;
+                document.getElementById(`slide${currentSlide}`).classList.add('active');
+            } else {
+                // Setelah slide 5, sembunyikan slide dan tampilkan galeri
+                document.getElementById(`slide${currentSlide}`).classList.remove('active');
+                gallery.classList.add('active');
+                nextBtn.style.display = 'none'; // Sembunyikan tombol setelah galeri muncul
+            }
+        });
+    </script>
+</body>
+</html>
